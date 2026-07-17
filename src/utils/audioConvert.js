@@ -1,6 +1,3 @@
-// Decodifica cualquier audio soportado por el navegador y lo convierte
-// a WAV PCM16 mono a 16kHz, que es el formato mas confiable para la
-// API de Google Speech-to-Text (evita fallos por encoding mal detectado).
 export async function toWav16kMono(blob) {
   const arrayBuffer = await blob.arrayBuffer()
   const decodeCtx = new (window.AudioContext || window.webkitAudioContext)()
@@ -56,8 +53,8 @@ function encodeWav(samples, sampleRate) {
   writeString(8, 'WAVE')
   writeString(12, 'fmt ')
   view.setUint32(16, 16, true)
-  view.setUint16(20, 1, true) // PCM
-  view.setUint16(22, 1, true) // mono
+  view.setUint16(20, 1, true) 
+  view.setUint16(22, 1, true) 
   view.setUint32(24, sampleRate, true)
   view.setUint32(28, sampleRate * 2, true)
   view.setUint16(32, 2, true)

@@ -1,6 +1,5 @@
 import { blobToBase64 } from './audioConvert.js'
 
-// Llama a Google Cloud Speech-to-Text con un WAV PCM16 16kHz mono.
 export async function transcribe({ wavBlob, apiKey, languageCode }) {
   const base64Audio = await blobToBase64(wavBlob)
 

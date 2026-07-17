@@ -128,12 +128,6 @@ export default function App() {
             ))}
           </select>
         </div>
-        {!API_KEY && (
-          <p className="hint">
-            Crea un archivo <code>.env</code> en la raíz del proyecto con{' '}
-            <code>VITE_GOOGLE_API_KEY=tu_api_key</code> y reinicia <code>npm run dev</code>.
-          </p>
-        )}
       </div>
 
       <div className="section">
